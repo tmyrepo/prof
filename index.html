@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>かに｜AIと開発で、地方の商いを外へ届けるエンジニア</title>
+<meta name="description" content="大阪拠点・鳥取出身のフリーランスエンジニア。Webアプリ・スマホアプリ開発、業務自動化、AI活用で事業者の販促と業務効率化を支援します。">
+<meta property="og:title" content="かに｜フリーランスエンジニア">
+<meta property="og:description" content="AIと開発で、地方の商いを外へ届ける。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f4efe6;
+    --paper: #fbf8f3;
+    --ink: #1f2a2e;
+    --muted: #5d6a6e;
+    --sea: #1d5c73;
+    --sea-soft: #dbe8ec;
+    --pear: #b9c94a;
+    --line: #e2dbcf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Zen Kaku Gothic New", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    background: var(--sand);
+    padding: 72px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    /* 砂丘の稜線 */
+    content: "";
+    position: absolute; left: -10%; right: -10%; bottom: -1px; height: 64px;
+    background: var(--paper);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 13px; font-weight: 500; letter-spacing: .08em;
+    color: var(--sea);
+    background: var(--sea-soft);
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(30px, 7vw, 44px);
+    font-weight: 900; line-height: 1.35; letter-spacing: .02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 .accent { color: var(--sea); }
+  .hero .lead { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
+  .name { font-weight: 700; font-size: 18px; }
+  .name small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 8px; }
+
+  .btn {
+    display: inline-block;
+    background: var(--sea); color: #fff;
+    text-decoration: none; font-weight: 700;
+    padding: 14px 28px; border-radius: 10px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 4px 0 #134153;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 #134153; }
+  .hero .btn { margin-top: 28px; position: relative; z-index: 1; }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  h2 {
+    font-size: 22px; font-weight: 900;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2::before {
+    content: ""; width: 10px; height: 10px; border-radius: 50%;
+    background: var(--pear); flex-shrink: 0;
+  }
+
+  .cards { display: grid; gap: 14px; }
+  @media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: var(--muted); }
+  .card .stack { margin-top: 10px; font-size: 12px; color: var(--sea); font-weight: 500; }
+
+  /* Timeline */
+  .timeline { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
+  .timeline li { position: relative; padding: 0 0 26px 24px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -7px; top: 8px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--paper); border: 2px solid var(--sea);
+  }
+  .timeline li.now::before { background: var(--sea); }
+  .timeline .when { font-size: 13px; color: var(--sea); font-weight: 700; }
+  .timeline .what { font-weight: 700; }
+  .timeline .desc { font-size: 14px; color: var(--muted); }
+
+  /* Tottori */
+  .tottori {
+    background: var(--sea); color: #fff;
+    border-radius: 20px;
+    padding: 36px 28px;
+  }
+  .tottori h2 { color: #fff; }
+  .tottori p { margin-bottom: 14px; opacity: .92; }
+  .tottori p:last-child { margin-bottom: 0; }
+  .tottori strong { color: var(--pear); }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact h2 { justify-content: center; }
+  .contact p { color: var(--muted); margin-bottom: 24px; }
+  .sub-links { margin-top: 28px; font-size: 14px; }
+  .sub-links a { color: var(--muted); margin: 0 10px; }
+
+  footer {
+    text-align: center; font-size: 12px; color: var(--muted);
+    padding: 32px 0 40px; border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">大阪拠点 ／ 鳥取出身</span>
+    <h1>AIと開発で、<br><span class="accent">地方の商い</span>を<br>外へ届ける。</h1>
+    <p class="lead">Webアプリ・スマホアプリの開発から、日々の業務の自動化、AIの活用まで。「こんなことできる？」の段階からご相談ください。</p>
+    <p class="name">かに<small>フリーランスエンジニア</small></p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <h2>できること</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Webアプリ開発</h3>
+          <p>予約・受注・在庫管理など、業務に合わせた仕組みを作ります。</p>
+          <div class="stack">React / Python (Flask) / C#</div>
+        </div>
+        <div class="card">
+          <h3>スマホアプリ開発</h3>
+          <p>iPhone・Android両対応のアプリを、ひとつのコードで効率よく。</p>
+          <div class="stack">React Native / Expo</div>
+        </div>
+        <div class="card">
+          <h3>業務の自動化・データ活用</h3>
+          <p>手作業の集計や転記をなくし、数字を見える形にします。</p>
+          <div class="stack">Google Cloud / BigQuery / Cloud Run</div>
+        </div>
+        <div class="card">
+          <h3>AI活用のご相談</h3>
+          <p>商品説明やSNS投稿づくり、問い合わせ対応などにAIをどう使うか、一緒に考えます。</p>
+          <div class="stack">生成AI / 業務への組み込み</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>経歴</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">専門学校（大阪）</div>
+          <div class="what">IT系専門学校でプログラミングを学ぶ</div>
+          <div class="desc">C・Java・HTMLなどを学び、基本情報技術者試験に合格。</div>
+        </li>
+        <li>
+          <div class="when">新卒・愛知</div>
+          <div class="what">自動運転関連の開発案件に従事</div>
+        </li>
+        <li>
+          <div class="when">大阪へ異動</div>
+          <div class="what">Webアプリ開発案件でプロジェクトリーダー</div>
+          <div class="desc">Web開発の経験を積むため希望して異動。</div>
+        </li>
+        <li class="now">
+          <div class="when">2023年6月〜</div>
+          <div class="what">フリーランスエンジニアとして独立</div>
+          <div class="desc">Webシステム開発・クラウド上のデータ基盤構築などを担当。</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="tottori">
+        <h2>鳥取のこと</h2>
+        <p>鳥取で生まれ育ちました。地元には、いいものがたくさんあるのに、外に届ききっていないと感じています。</p>
+        <p>エンジニアとしての経験とAIを使って、<strong>鳥取の産品や観光を外に売る</strong>お手伝いをしたい。そしていつか、<strong>地元に若い人の仕事を作る</strong>ことが目標です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>ご相談について</h2>
+      <p>「まだ何を頼めばいいか分からない」でも大丈夫です。<br>名刺の連絡先から、お気軽にご連絡ください。</p>
+      <div class="sub-links">
+        <a href="https://github.com/tmyrepo" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 かに
+</footer>
+
+</body>
+</html>
