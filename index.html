@@ -195,6 +195,68 @@
     text-align: center; font-size: 12px; color: var(--muted);
     padding: 28px 0 36px; border-top: 1px solid var(--line);
   }
+
+  /* ===== 隠し演出：とみやまFEVER ===== */
+  button.avatar { border: 0; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+  .avatar.poke { animation: poke .25s ease; }
+  @keyframes poke { 50% { transform: scale(.88) rotate(-8deg); } }
+
+  .fever {
+    position: fixed; inset: 0; z-index: 100;
+    display: none; place-items: center; text-align: center;
+    background: #000; color: #fff; overflow: hidden;
+    -webkit-user-select: none; user-select: none;
+  }
+  .fever.on { display: grid; }
+  .fever .stage { position: relative; z-index: 2; padding: 24px; }
+
+  /* フリーズ：暗転して一瞬だけ画面がチラつく */
+  .fever.freeze { animation: flick 1.8s steps(1) forwards; }
+  @keyframes flick { 0%,12%,16%,100% { background: #000; } 13% { background: #222; } 15% { background: #111; } }
+  .fever .freeze-text { font-size: 13px; letter-spacing: .5em; opacity: 0; color: #888; }
+  .fever.freeze .freeze-text { animation: ftext 1.8s ease forwards; }
+  @keyframes ftext { 0%,40% { opacity: 0; } 60%,100% { opacity: .8; } }
+
+  /* リール */
+  .reels { display: none; gap: 10px; justify-content: center; margin-bottom: 28px; }
+  .fever.spin .reels, .fever.win .reels { display: flex; }
+  .reel {
+    width: 78px; height: 96px; border-radius: 12px;
+    background: linear-gradient(#fff, #e9e9e9 50%, #fff);
+    color: #111; font-size: 54px; font-weight: 900; line-height: 96px;
+    box-shadow: inset 0 0 0 3px #b9c94a, 0 0 24px rgba(185,201,74,.35);
+  }
+  .reel.blur { filter: blur(1.5px); }
+  .reel.stop { animation: bounce .3s ease; }
+  .reel.seven { color: #e5243b; }
+  @keyframes bounce { 40% { transform: translateY(8px); } }
+
+  /* FEVER */
+  .fever-title { display: none; }
+  .fever.win { animation: strobe .5s steps(2) 6; }
+  @keyframes strobe { 0% { background: #1d5c73; } 50% { background: #000; } }
+  .fever.win .fever-title { display: block; }
+  .fever-title .who { font-size: 18px; font-weight: 700; letter-spacing: .3em; color: #b9c94a; }
+  .fever-title .big {
+    font-size: clamp(54px, 17vw, 96px); font-weight: 900; line-height: 1.05; letter-spacing: .02em;
+    background: linear-gradient(90deg, #ff4d6d, #ffd166, #b9c94a, #4cc9f0, #c77dff, #ff4d6d);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: rainbow 1.2s linear infinite, zoomin .5s cubic-bezier(.2,1.6,.4,1) both;
+    filter: drop-shadow(0 0 18px rgba(255,209,102,.5));
+  }
+  @keyframes rainbow { to { background-position: 200% 0; } }
+  @keyframes zoomin { from { transform: scale(3); opacity: 0; } }
+  .fever-title .msg { margin-top: 22px; font-size: 15px; opacity: .9; }
+  .fever-title .close { margin-top: 26px; font-size: 12px; opacity: .55; }
+
+  .confetti { position: absolute; top: -40px; font-size: 26px; z-index: 1; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fever, .fever *, .avatar.poke { animation: none !important; }
+    .confetti { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -205,7 +267,7 @@
     <h1>AIと開発で、<br><span class="accent">地方の商い</span>を<br>外へ届ける。</h1>
     <p class="lead">ネットで売る仕組みづくり、手間のかかる作業の自動化、AIの取り入れ方まで。<br>「こんなことできる？」の段階から、一緒に考えるエンジニアです。</p>
     <div class="profile">
-      <div class="avatar" aria-hidden="true">と</div>
+      <button class="avatar" type="button" aria-label="とみやま">と</button>
       <p class="name">とみやま<small>フリーランスエンジニア</small></p>
     </div>
   </div>
@@ -365,6 +427,91 @@
 <footer>
   &copy; 2026 とみやま
 </footer>
+
+<!-- 隠し演出：「と」アイコンを素早く5回タップで発動 -->
+<div class="fever" id="fever" aria-hidden="true">
+  <div class="stage">
+    <p class="freeze-text">FREEZE</p>
+    <div class="reels"><div class="reel">🦀</div><div class="reel">🍐</div><div class="reel">7</div></div>
+    <div class="fever-title">
+      <p class="who">とみやま</p>
+      <p class="big">FEVER!!</p>
+      <p class="msg">大当たりおめでとうございます！<br>ご相談も、お気軽にどうぞ。</p>
+      <p class="close">タップで閉じる</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const avatar = document.querySelector('.avatar');
+  const fever = document.getElementById('fever');
+  const reels = [...fever.querySelectorAll('.reel')];
+  const symbols = ['🦀', '🍐', '7', '🏜️', '♨️', 'BAR'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = ms => new Promise(r => setTimeout(r, reduced ? Math.min(ms, 150) : ms));
+  const buzz = p => navigator.vibrate && navigator.vibrate(p);
+  let taps = 0, tapTimer, running = false, closable = false;
+
+  avatar.addEventListener('click', () => {
+    if (running) return;
+    avatar.classList.remove('poke'); void avatar.offsetWidth; avatar.classList.add('poke');
+    taps++; clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => (taps = 0), 700);
+    if (taps >= 5) { taps = 0; start(); }
+  });
+
+  async function start() {
+    running = true; closable = false;
+    document.body.style.overflow = 'hidden';
+    fever.className = 'fever on freeze';
+    buzz(400);
+    await wait(1900);
+
+    fever.className = 'fever on spin';
+    const timers = reels.map(el => {
+      el.className = 'reel blur';
+      return setInterval(() => { el.textContent = symbols[Math.random() * symbols.length | 0]; }, 60);
+    });
+    await wait(900);
+    for (let i = 0; i < reels.length; i++) {
+      clearInterval(timers[i]);
+      reels[i].textContent = '7';
+      reels[i].className = 'reel seven stop';
+      buzz(60);
+      await wait(i === reels.length - 2 ? 1100 : 550); // 最後の1つだけ溜める
+    }
+
+    fever.className = 'fever on win';
+    buzz([100, 60, 100, 60, 300]);
+    if (!reduced) rain();
+    await wait(800);
+    closable = true;
+  }
+
+  function rain() {
+    const items = ['🦀', '🍐', '7️⃣', '🎉', '✨'];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('span');
+      c.className = 'confetti';
+      c.textContent = items[i % items.length];
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.animationDuration = 2.2 + Math.random() * 2 + 's';
+      c.style.animationDelay = Math.random() * 1.5 + 's';
+      fever.appendChild(c);
+      c.addEventListener('animationend', () => c.remove());
+    }
+  }
+
+  fever.addEventListener('click', () => {
+    if (!closable) return;
+    fever.className = 'fever';
+    fever.querySelectorAll('.confetti').forEach(c => c.remove());
+    document.body.style.overflow = '';
+    running = false;
+  });
+})();
+</script>
 
 </body>
 </html>
