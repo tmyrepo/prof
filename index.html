@@ -195,6 +195,11 @@
     text-align: center; font-size: 12px; color: var(--muted);
     padding: 28px 0 36px; border-top: 1px solid var(--line);
   }
+
+  /* 隠し演出の入口（本体は fever.js） */
+  button.avatar { border: 0; cursor: pointer; font-family: inherit; -webkit-tap-highlight-color: transparent; }
+  .avatar.poke { animation: poke .25s ease; }
+  @keyframes poke { 50% { transform: scale(.88) rotate(-8deg); } }
 </style>
 </head>
 <body>
@@ -205,7 +210,7 @@
     <h1>AIと開発で、<br><span class="accent">地方の商い</span>を<br>外へ届ける。</h1>
     <p class="lead">ネットで売る仕組みづくり、手間のかかる作業の自動化、AIの取り入れ方まで。<br>「こんなことできる？」の段階から、一緒に考えるエンジニアです。</p>
     <div class="profile">
-      <div class="avatar" aria-hidden="true">と</div>
+      <button class="avatar" type="button" aria-label="とみやま">と</button>
       <p class="name">とみやま<small>フリーランスエンジニア</small></p>
     </div>
   </div>
@@ -365,6 +370,9 @@
 <footer>
   &copy; 2026 とみやま
 </footer>
+
+<!-- 隠し演出：「と」アイコンを素早く5回タップで発動 -->
+<script src="fever.js" defer></script>
 
 </body>
 </html>
