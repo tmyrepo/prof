@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>かに｜AIと開発で、地方の商いを外へ届けるエンジニア</title>
-<meta name="description" content="大阪拠点・鳥取出身のフリーランスエンジニア。Webアプリ・スマホアプリ開発、業務自動化、AI活用で事業者の販促と業務効率化を支援します。">
-<meta property="og:title" content="かに｜フリーランスエンジニア">
+<title>とみやま｜AIと開発で、地方の商いを外へ届けるエンジニア</title>
+<meta name="description" content="大阪拠点・鳥取出身のフリーランスエンジニア、とみやまです。ネット販売の仕組みづくり、業務の自動化、AI活用で、事業者さまの「売る」と「回す」をお手伝いします。">
+<meta property="og:title" content="とみやま｜フリーランスエンジニア">
 <meta property="og:description" content="AIと開発で、地方の商いを外へ届ける。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://tmyrepo.github.io/prof/">
+<meta name="theme-color" content="#f4efe6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -18,6 +20,7 @@
     --ink: #1f2a2e;
     --muted: #5d6a6e;
     --sea: #1d5c73;
+    --sea-deep: #134153;
     --sea-soft: #dbe8ec;
     --pear: #b9c94a;
     --line: #e2dbcf;
@@ -30,20 +33,21 @@
     color: var(--ink);
     line-height: 1.8;
     -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt";
   }
   .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
 
   /* Hero */
   .hero {
     background: var(--sand);
-    padding: 72px 0 56px;
+    padding: 64px 0 88px;
     position: relative;
     overflow: hidden;
   }
   .hero::after {
     /* 砂丘の稜線 */
     content: "";
-    position: absolute; left: -10%; right: -10%; bottom: -1px; height: 64px;
+    position: absolute; left: -10%; right: -10%; bottom: -1px; height: 56px;
     background: var(--paper);
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   }
@@ -56,30 +60,27 @@
     margin-bottom: 20px;
   }
   .hero h1 {
-    font-size: clamp(30px, 7vw, 44px);
+    font-size: clamp(32px, 8vw, 46px);
     font-weight: 900; line-height: 1.35; letter-spacing: .02em;
     margin-bottom: 20px;
   }
   .hero h1 .accent { color: var(--sea); }
-  .hero .lead { color: var(--muted); font-size: 16px; margin-bottom: 28px; }
-  .name { font-weight: 700; font-size: 18px; }
-  .name small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 8px; }
-
-  .btn {
-    display: inline-block;
+  .hero .lead { color: var(--muted); font-size: 16px; margin-bottom: 32px; }
+  .profile { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+  .avatar {
+    width: 52px; height: 52px; border-radius: 50%;
     background: var(--sea); color: #fff;
-    text-decoration: none; font-weight: 700;
-    padding: 14px 28px; border-radius: 10px;
-    transition: transform .15s ease, box-shadow .15s ease;
-    box-shadow: 0 4px 0 #134153;
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 20px; flex-shrink: 0;
   }
-  .btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 #134153; }
-  .hero .btn { margin-top: 28px; position: relative; z-index: 1; }
+  .name { font-weight: 900; font-size: 20px; line-height: 1.3; }
+  .name small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
 
   /* Sections */
-  section { padding: 56px 0; }
+  section { padding: 48px 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .16em; color: var(--sea); margin-bottom: 4px; }
   h2 {
-    font-size: 22px; font-weight: 900;
+    font-size: 23px; font-weight: 900; line-height: 1.5;
     margin-bottom: 24px;
     display: flex; align-items: center; gap: 12px;
   }
@@ -87,7 +88,30 @@
     content: ""; width: 10px; height: 10px; border-radius: 50%;
     background: var(--pear); flex-shrink: 0;
   }
+  .section-lead { color: var(--muted); margin: -12px 0 24px; font-size: 15px; }
 
+  /* Worries */
+  .worries { list-style: none; display: grid; gap: 10px; }
+  .worries li {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 16px 14px 46px; position: relative; font-weight: 500;
+  }
+  .worries li::before {
+    content: ""; position: absolute; left: 16px; top: 50%;
+    width: 18px; height: 18px; margin-top: -9px; border-radius: 50%;
+    background: var(--sea-soft);
+  }
+  .worries li::after {
+    content: ""; position: absolute; left: 22px; top: 50%;
+    width: 5px; height: 9px; margin-top: -6px;
+    border: solid var(--sea); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  }
+  .worries-answer {
+    margin-top: 20px; padding: 18px 20px; border-radius: 12px;
+    background: var(--sea-soft); color: var(--sea-deep); font-weight: 700;
+  }
+
+  /* Cards */
   .cards { display: grid; gap: 14px; }
   @media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
   .card {
@@ -96,9 +120,32 @@
     border-radius: 14px;
     padding: 22px;
   }
-  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card .num { font-size: 12px; font-weight: 900; color: var(--pear); letter-spacing: .1em; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; line-height: 1.5; }
   .card p { font-size: 14px; color: var(--muted); }
-  .card .stack { margin-top: 10px; font-size: 12px; color: var(--sea); font-weight: 500; }
+  .card ul { margin-top: 10px; padding-left: 1.1em; font-size: 13px; color: var(--ink); }
+  .card .stack { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 11px; color: var(--sea); font-weight: 500; letter-spacing: .02em; }
+
+  /* Steps */
+  .steps { list-style: none; display: grid; gap: 14px; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start;
+  }
+  .steps li::before {
+    content: counter(step);
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--sea); color: #fff; font-weight: 900; font-size: 18px;
+    display: grid; place-items: center;
+  }
+  .steps h3 { font-size: 16px; line-height: 1.5; margin-top: 2px; }
+  .steps p { font-size: 14px; color: var(--muted); }
+
+  /* Values */
+  .values { display: grid; gap: 12px; }
+  .value { border-left: 3px solid var(--pear); padding: 2px 0 2px 16px; }
+  .value h3 { font-size: 16px; }
+  .value p { font-size: 14px; color: var(--muted); }
 
   /* Timeline */
   .timeline { list-style: none; border-left: 2px solid var(--line); margin-left: 6px; }
@@ -119,22 +166,34 @@
     background: var(--sea); color: #fff;
     border-radius: 20px;
     padding: 36px 28px;
+    position: relative; overflow: hidden;
   }
+  .tottori::after {
+    content: ""; position: absolute; right: -40px; bottom: -60px;
+    width: 180px; height: 120px; border-radius: 50%;
+    background: rgba(255,255,255,.06);
+  }
+  .tottori .eyebrow { color: var(--pear); }
   .tottori h2 { color: #fff; }
-  .tottori p { margin-bottom: 14px; opacity: .92; }
+  .tottori p { margin-bottom: 14px; opacity: .94; position: relative; }
   .tottori p:last-child { margin-bottom: 0; }
   .tottori strong { color: var(--pear); }
 
   /* Contact */
-  .contact { text-align: center; }
+  .contact { text-align: center; padding-bottom: 64px; }
   .contact h2 { justify-content: center; }
-  .contact p { color: var(--muted); margin-bottom: 24px; }
+  .contact p { color: var(--muted); }
+  .contact .card-note {
+    display: inline-block; margin-top: 20px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 20px; font-weight: 700; color: var(--ink);
+  }
   .sub-links { margin-top: 28px; font-size: 14px; }
-  .sub-links a { color: var(--muted); margin: 0 10px; }
+  .sub-links a { color: var(--muted); }
 
   footer {
     text-align: center; font-size: 12px; color: var(--muted);
-    padding: 32px 0 40px; border-top: 1px solid var(--line);
+    padding: 28px 0 36px; border-top: 1px solid var(--line);
   }
 </style>
 </head>
@@ -144,34 +203,57 @@
   <div class="wrap">
     <span class="tag">大阪拠点 ／ 鳥取出身</span>
     <h1>AIと開発で、<br><span class="accent">地方の商い</span>を<br>外へ届ける。</h1>
-    <p class="lead">Webアプリ・スマホアプリの開発から、日々の業務の自動化、AIの活用まで。「こんなことできる？」の段階からご相談ください。</p>
-    <p class="name">かに<small>フリーランスエンジニア</small></p>
+    <p class="lead">ネットで売る仕組みづくり、手間のかかる作業の自動化、AIの取り入れ方まで。<br>「こんなことできる？」の段階から、一緒に考えるエンジニアです。</p>
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">と</div>
+      <p class="name">とみやま<small>フリーランスエンジニア</small></p>
+    </div>
   </div>
 </header>
 
 <main>
   <section>
     <div class="wrap">
+      <p class="eyebrow">FOR YOU</p>
+      <h2>こんなこと、ありませんか？</h2>
+      <ul class="worries">
+        <li>いい商品はあるのに、地元の外に売る手段がない</li>
+        <li>商品説明やSNS投稿を書く時間が取れない</li>
+        <li>注文・在庫・予約を、紙やExcelで管理していて大変</li>
+        <li>毎月の集計や転記に、何時間もかかっている</li>
+        <li>AIが気になるけど、自分の仕事にどう使えるか分からない</li>
+      </ul>
+      <p class="worries-answer">ひとつでも当てはまれば、お話を聞かせてください。<br>小さな困りごとから、仕組みで解決する方法を考えます。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">SERVICE</p>
       <h2>できること</h2>
       <div class="cards">
         <div class="card">
-          <h3>Webアプリ開発</h3>
-          <p>予約・受注・在庫管理など、業務に合わせた仕組みを作ります。</p>
+          <div class="num">01</div>
+          <h3>販売・予約のWebサービス</h3>
+          <p>商品の紹介ページから、注文・予約の受付、在庫や顧客の管理まで。お店のやり方に合わせて作ります。</p>
           <div class="stack">React / Python (Flask) / C#</div>
         </div>
         <div class="card">
-          <h3>スマホアプリ開発</h3>
-          <p>iPhone・Android両対応のアプリを、ひとつのコードで効率よく。</p>
+          <div class="num">02</div>
+          <h3>お店・施設のスマホアプリ</h3>
+          <p>会員証、ポイント、予約、お知らせ配信など。iPhone・Androidの両方に対応します。</p>
           <div class="stack">React Native / Expo</div>
         </div>
         <div class="card">
-          <h3>業務の自動化・データ活用</h3>
-          <p>手作業の集計や転記をなくし、数字を見える形にします。</p>
+          <div class="num">03</div>
+          <h3>手作業の自動化・数字の見える化</h3>
+          <p>集計や転記などのくり返し作業をなくし、売上や在庫の動きを、ひと目で分かる形にします。</p>
           <div class="stack">Google Cloud / BigQuery / Cloud Run</div>
         </div>
         <div class="card">
-          <h3>AI活用のご相談</h3>
-          <p>商品説明やSNS投稿づくり、問い合わせ対応などにAIをどう使うか、一緒に考えます。</p>
+          <div class="num">04</div>
+          <h3>AI活用のご相談・導入</h3>
+          <p>商品説明やSNS投稿の下書き、問い合わせへの返答などに、AIをどう使えば楽になるかを一緒に考え、使える形にします。</p>
           <div class="stack">生成AI / 業務への組み込み</div>
         </div>
       </div>
@@ -180,6 +262,55 @@
 
   <section>
     <div class="wrap">
+      <p class="eyebrow">FLOW</p>
+      <h2>進め方</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <h3>お話を聞く</h3>
+            <p>今のお仕事の流れと、困っていることを伺います。何を頼めばいいか決まっていなくても大丈夫です。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>小さく作って、試す</h3>
+            <p>いきなり大きなものは作りません。効果が出やすいところから、まず形にしてお試しいただきます。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>使いながら、育てる</h3>
+            <p>実際に使ってみての声をもとに、手直しや機能の追加を重ねていきます。</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">POLICY</p>
+      <h2>大切にしていること</h2>
+      <div class="values">
+        <div class="value">
+          <h3>専門用語を使わずに話す</h3>
+          <p>ITに詳しくない方にも分かる言葉で、できること・できないことをお伝えします。</p>
+        </div>
+        <div class="value">
+          <h3>必要以上に作らない</h3>
+          <p>既存のサービスで足りるなら、そちらをおすすめします。目的は、お仕事が楽になることです。</p>
+        </div>
+        <div class="value">
+          <h3>作って終わりにしない</h3>
+          <p>現場で使われ続けるところまで、伴走します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">CAREER</p>
       <h2>経歴</h2>
       <ul class="timeline">
         <li>
@@ -189,17 +320,18 @@
         </li>
         <li>
           <div class="when">新卒・愛知</div>
-          <div class="what">自動運転関連の開発案件に従事</div>
+          <div class="what">自動運転関連のシステム開発に従事</div>
+          <div class="desc">高い品質が求められる現場で、開発の基礎を身につける。</div>
         </li>
         <li>
           <div class="when">大阪へ異動</div>
-          <div class="what">Webアプリ開発案件でプロジェクトリーダー</div>
-          <div class="desc">Web開発の経験を積むため希望して異動。</div>
+          <div class="what">Webアプリ開発でプロジェクトリーダーを担当</div>
+          <div class="desc">Web開発の経験を積むため、自ら希望して異動。お客さまとの調整からチームの取りまとめまで担う。</div>
         </li>
         <li class="now">
           <div class="when">2023年6月〜</div>
           <div class="what">フリーランスエンジニアとして独立</div>
-          <div class="desc">Webシステム開発・クラウド上のデータ基盤構築などを担当。</div>
+          <div class="desc">Webシステムの開発や、クラウド上でのデータ集計・分析の仕組みづくりを担当。</div>
         </li>
       </ul>
     </div>
@@ -208,17 +340,21 @@
   <section>
     <div class="wrap">
       <div class="tottori">
+        <p class="eyebrow">HOMETOWN</p>
         <h2>鳥取のこと</h2>
-        <p>鳥取で生まれ育ちました。地元には、いいものがたくさんあるのに、外に届ききっていないと感じています。</p>
-        <p>エンジニアとしての経験とAIを使って、<strong>鳥取の産品や観光を外に売る</strong>お手伝いをしたい。そしていつか、<strong>地元に若い人の仕事を作る</strong>ことが目標です。</p>
+        <p>鳥取で生まれ育ちました。梨やカニ、砂丘に温泉。地元にはいいものがたくさんあるのに、まだ外に届ききっていないと感じています。</p>
+        <p>エンジニアとしての経験とAIを使って、<strong>鳥取の産品や観光を外へ売る</strong>お手伝いをしたい。そしていつか、<strong>地元に若い人の仕事をつくる</strong>ことが目標です。</p>
+        <p>鳥取の事業者さまからのご相談は、特に歓迎しています。</p>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
+      <p class="eyebrow">CONTACT</p>
       <h2>ご相談について</h2>
-      <p>「まだ何を頼めばいいか分からない」でも大丈夫です。<br>名刺の連絡先から、お気軽にご連絡ください。</p>
+      <p>「まだ何を頼めばいいか分からない」でも大丈夫です。<br>まずは気軽にお話ししましょう。</p>
+      <p class="card-note">📇 ご連絡は、名刺の連絡先からどうぞ</p>
       <div class="sub-links">
         <a href="https://github.com/tmyrepo" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -227,7 +363,7 @@
 </main>
 
 <footer>
-  &copy; 2026 かに
+  &copy; 2026 とみやま
 </footer>
 
 </body>
